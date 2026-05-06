@@ -146,6 +146,17 @@ okta-cli-client  group delete --groupId <GROUP_ID>
 ```shell
 okta-cli-client group lists
 ```
+
+#### Search groups
+
+Search groups by full or partial group name. Group search uses Okta's group
+name query parameter, so multi-word searches don't need API expression quoting.
+
+```shell
+okta-cli-client group search --query "Engineering"
+okta-cli-client group search --query "Test Group" --limit 25
+```
+
 #### Assign a group to an application
 
 ```sh
@@ -170,12 +181,33 @@ okta-cli-client application create --data '{"label":"Oktane Testing API Services
 okta-cli-client application get --appId <APP_ID>
 ```
 
+#### Search applications
+
+Search applications by name or label. Application partial matching uses Okta's
+starts-with behavior.
+
+```sh
+okta-cli-client application search --query "okta"
+okta-cli-client application search --query "cool application" --limit 25
+```
+
 #### Deactive and Delete an existing application
 
 ```sh
 okta-cli-client application deactivate --appId <APP_ID>
 
 okta-cli-client application delete --appId <APP_ID>
+```
+
+#### Search users
+
+Search users by full or partial first name, last name, or email. Single-word
+searches use Okta's user query parameter; multi-word searches match the first
+word against first name and the remaining words against last name.
+
+```sh
+okta-cli-client user search --query "Jane Doe"
+okta-cli-client user search --query "jane" --limit 25
 ```
 
 #### Create a new user
